@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kEHQBci6E/qFPf2g9uJCVWDU9iuLoS+9HhlTKR7NuTs=' 'sha256-4I6vvQdzNGWwJLXT1qA80ZnJJRwz3sjEAABTzQtvSHw=' 'sha256-P4sc84qy3D4yQQBBtvmEBUoNgjv6oyraldS62PDLLSQ=' 'sha256-41tXT7p0LziUTuQ4yvpseHxyhfMjaTXTIh3fKFekAxE=' 'sha256-pJmLdUWDtxpEPkf1pekxLA//snkDEGU4IO6EHoGzStQ=' 'sha256-fnNkmdcfJ8LTmbR3brACXG87JIhuGBPh9dsD+fBmiLY=' 'sha256-W6aEbouvcP+TivyMU2mJkaYGftNLayKItgRgdGQxeqA=' 'sha256-PB1PGCmttX7joPE4vccZwCvUyWjaj1oWJ0uFxy5/ZKI=' 'sha256-OnXyrb5PJYx15P96y1zfNno02rg3rG5Twxoh933pWjc=' 'sha256-EuGjFDMj81d+QrirOTRQ6poa9WOT1jF1R8tcr6ktFV4=' 'sha256-RoNFoI484/wk8jpb16tUtnU21YDsURYxS1LPs4orJJc=' 'sha256-2lx4YB3IF7NvDFj/OjvY0wwMFXKBxPvgwpEPaXzLnH0=' 'sha256-FWedAzvN+0SQx4+qBchQ+xRBT39SG4bo3ppB8VIyfoA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zl2nRssfb2OMLFWXJ/ZErupNqKQRaaxMmZA0YNsgVR0=' 'sha256-4I6vvQdzNGWwJLXT1qA80ZnJJRwz3sjEAABTzQtvSHw=' 'sha256-P4sc84qy3D4yQQBBtvmEBUoNgjv6oyraldS62PDLLSQ=' 'sha256-41tXT7p0LziUTuQ4yvpseHxyhfMjaTXTIh3fKFekAxE=' 'sha256-pJmLdUWDtxpEPkf1pekxLA//snkDEGU4IO6EHoGzStQ=' 'sha256-fnNkmdcfJ8LTmbR3brACXG87JIhuGBPh9dsD+fBmiLY=' 'sha256-W6aEbouvcP+TivyMU2mJkaYGftNLayKItgRgdGQxeqA=' 'sha256-PB1PGCmttX7joPE4vccZwCvUyWjaj1oWJ0uFxy5/ZKI=' 'sha256-OnXyrb5PJYx15P96y1zfNno02rg3rG5Twxoh933pWjc=' 'sha256-EuGjFDMj81d+QrirOTRQ6poa9WOT1jF1R8tcr6ktFV4=' 'sha256-RoNFoI484/wk8jpb16tUtnU21YDsURYxS1LPs4orJJc=' 'sha256-2lx4YB3IF7NvDFj/OjvY0wwMFXKBxPvgwpEPaXzLnH0=' 'sha256-FWedAzvN+0SQx4+qBchQ+xRBT39SG4bo3ppB8VIyfoA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#a8cf74">
 <title>Trại Heo Bông</title>
@@ -503,7 +503,38 @@ window.THB_ART={"pig":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAY
   const DAILY = [["feed", 8, "Cho ăn 8 lần"], ["wash", 3, "Tắm 3 bé"], ["brush", 4, "Chải lông 4 lần"], ["harvest", 5, "Thu hoạch 5 luống"], ["scoop", 5, "Dọn 5 bãi phân"], ["order", 2, "Giao 2 đơn hàng"], ["game", 2, "Chơi 2 ván trò nhỏ"], ["truffle", 3, "Nhặt 3 cây nấm"]].map(([stat, n, text]) => ({ stat, n, text }));
   const STREAK = [{ coins: 60 }, { coins: 40, food: ["bran", 8] }, { coins: 90 }, { coins: 60, meds: 2 }, { coins: 130 }, { coins: 80, food: ["berry", 4] }, { coins: 200, dust: 1 }];
   const STATS = ["feed", "wash", "brush", "heal", "scoop", "plant", "harvest", "born", "sold", "bought", "order", "dress", "decorate", "shelter", "mud", "truffle", "race", "catch", "melody", "contest", "game", "looks", "rare", "pet", "auto", "party", "more"];
-  const NAMES = "Mochi,Bánh Bao,Kẹo,Sữa,Đậu,Mây,Bơ,Bắp,Khoai,Su Su,Mứt,Chè,Xôi,Nếp,Cốm,Dừa,Mít,Na,Bưởi,Quýt,Tiêu,Quế,Vừng,Lạc,Bông Gòn,Pudding,Socola,Caramen,Trà Sữa,Thạch".split(",");
+  /* ---------- Tên heo con ----------
+     Mỗi dòng một nhóm, cách nhau dấu phẩy, tên dài nhất 16 ký tự. Thêm "/F" là chỉ đặt cho bé cái, "/M" là chỉ bé đực.
+     NAMES: bé nào cũng hợp. NAMES_BY: chỉ đặt cho bé có đúng màu, hoa văn, nét riêng (chữ số trong nhãn) hoặc tính cách đó. TWINS: bé sinh đôi được đặt theo cặp. */
+  const words = t => t.split(",");
+  const NAMES = words("Mochi,Bánh Bao,Kẹo,Đậu,Bắp,Khoai,Su Su,Mứt,Chè,Xôi,Nếp,Cốm,Mít,Na,Bưởi,Tiêu,Vừng,Lạc,Pudding,Thạch,Bống,Bi,Bo,Bin,Bon,Bim,Chíp,Tí,Tẹt,Tũn,Nhím,Nghé,Sóc,Su,Bon Bon,Bòn Bon,Lulu,Mimi,Nana,Kiki,Lala,Nini,Dodo,Yoyo,Bibi,Sushi,Kimbap,Bánh Gạo,Bánh Tráng,Bánh Đa,Bánh Đúc,Bánh Quy,Bỏng Ngô,Kẹo Dừa,Ô Mai,Me,Sấu,Vải,Nhãn,Mãng Cầu,Sa Kê,Cà Na,Cà Pháo,Củ Cải,Củ Đậu,Củ Lạc,Hạt Mít,Hạt Sen,Hạt Điều,Hạt Tiêu,Rau Má,Mắc Ca,Trà Đào,Chè Ba Màu,Tí Hon,Tí Nị,Tí Tẹo,Nhí Nhảnh,Lí Lắc,Lon Ton,Tung Tăng,Lanh Chanh,Ngộ Nghĩnh,Xinh Xinh,Toe Toét,Tủm Tỉm,May Mắn,An Nhiên,Bình An,Ú Òa,Bập Bẹ,Cô Ba/F,Cô Út/F,Bé Na/F,Nàng Mơ/F,Bánh Bèo/F,Cậu Út/M,Anh Hai/M,Cu Bin/M,Cu Tèo/M");
+  const NAMES_BY = {
+    color: {
+      PP: words("Đào,Hoa Đào,Má Hồng,Kẹo Hồng,Mây Hồng,Sen Hồng,Hồng Phấn,Hồng Hào,Cánh Đào,Kẹo Dâu"), YY: words("Bơ,Nắng,Phô Mai,Lòng Đỏ,Chuối,Bắp Non,Bánh Flan,Hướng Dương,Vàng Ươm,Chanh Vàng,Cậu Vàng/M"),
+      WW: words("Sữa,Bông Gòn,Cục Bột,Gạo,Đậu Hũ,Tàu Hũ,Sữa Tươi,Cốt Dừa,Bông Bưởi,Dừa,Bột,Bạch Tuyết/F"), KK: words("Socola,Ca Cao,Cà Phê,Nâu Sữa,Gấu Nâu,Nâu Nâu,Nâu Đá,Sô Sô,Bánh Cacao"), BB: words("Mây,Mây Xanh,Trời Xanh,Việt Quất,Gió,Bong Bóng,Da Trời,Xanh Xanh,Thiên Thanh"),
+      PY: words("Mơ,Quýt,Cam Sành,Nắng Mai,Bình Minh,Đu Đủ,Hồng Giòn,Cúc Cam,Mứt Cam,Trà Tắc"), PW: words("Kem Dâu,Sữa Dâu,Kẹo Dẻo,Phấn Hồng,Cánh Sen,Bánh Dâu,Dâu Sữa,Thạch Dâu"), PK: words("Nho,Sim,Dâu Tằm,Bồ Quân,Mồng Tơi,Củ Dền,Trái Sim,Nho Khô,Mứt Mận"),
+      PB: words("Oải Hương,Bằng Lăng,Tím,Hoa Cà,Tím Mơ,Lục Bình,Tử Đằng,Hoa Sim,Violet/F"), YW: words("Vani,Kem Ly,Su Kem,Bánh Su,Bông Lan,Sữa Bắp,Sữa Đậu,Kem Vani,Sầu Riêng"), YK: words("Mật Ong,Mật,Ong Vàng,Gừng,Quế,Kẹo Gừng,Bánh Mật,Đường Phèn,Hổ Phách,Mạch Nha"),
+      YB: words("Bạc Hà,Lá Dứa,Matcha,Kiwi,Cóc,Ổi,Chồi Non,Đậu Xanh,Rau Câu,Lá Non,Cỏ Bốn Lá"), WK: words("Khói,Sương,Sỏi,Cuội,Mây Mưa,Voi Con,Đá Cuội,Khói Lam,Chuột Chũi"), WB: words("Tuyết,Bông Tuyết,Đá Bào,Cánh Cụt,Kem Cây,Sương Mai,Đá Viên,Băng Băng,Gấu Tuyết"),
+      KB: words("Đom Đóm,Cú Mèo,Trăng,Mực,Dế Mèn,Sao Đêm,Trăng Khuya,Đêm Hè,Cú Đêm"), KR: words("Ngân Hà,Thiên Hà,Vũ Trụ,Sao Băng,Hành Tinh,Tinh Vân,Sao Chổi,Luna,Phi Hành Gia,Đĩa Bay"), RR: words("Cầu Vồng,Bảy Sắc,Kỳ Lân,Lung Linh,Pháo Hoa,Phép Màu,Kim Tuyến,Kẹo Bảy Màu,Ước Mơ,Thần Tiên"),
+      CC: words("Kem Sữa,Trà Sữa,Bạc Xỉu,Sữa Đặc,Latte,Bánh Sữa,Sữa Dừa,Yến Mạch,Bánh Dừa"), DD: words("Đào Chín,Đào Tiên,San Hô,Hoàng Hôn,Cà Chua,Chôm Chôm,Gấc,Cherry,Má Đào,Nắng Chiều"), LL: words("Caramen,Kẹo Lạc,Đường Nâu,Mật Mía,Cam Thảo,Kẹo Bơ,Sáp Ong,Bánh Nướng,Vỏ Quế"),
+      OO: words("Brownie,Mocha,Nếp Cẩm,Đậu Đen,Cà Phê Sữa,Đen Đá,Hạt Cà Phê,Ca Cao Nóng,Chè Đậu Đen"), MM: words("Kem Bạc Hà,Trà Xanh,Lá Me,Sương Sa,Nha Đam,Dưa Lưới,Mầm,Rong Nho,Kẹo The,Mint"), TT: words("Ngọc Bích,Sóng,Rong Biển,Cá Voi,Vỏ Ốc,Ngọc Lam,Ốc Biển,Đại Dương,Tiên Cá/F"),
+      UU: words("Khoai Môn,Khoai Tím,Kem Khoai,Taro,Măng Cụt,Cà Tím,Thạch Nho,Khoai Mỡ,Khoai Lang"), GG: words("Cục Vàng,Thần Tài,Kim Ngân,Phú Quý,Kho Báu,Đồng Xu,Tỷ Phú,Lộc,Hũ Vàng,Vàng Mười,Kim")
+    },
+    pattern: {
+      d: words("Đốm,Chấm Bi,Bò Sữa,Bọ Rùa,Cánh Cam,Tàn Nhang,Hươu Sao,Trứng Cút,Hạt Mè,Lấm Tấm,Domino,Bi Ve"), b: words("Sumo,Bánh Kẹp,Ong Nghệ,Sandwich,Võ Sĩ,Khăn Quàng,Bánh Kem,Thắt Lưng,Khoanh Kẹo"), h: words("Tim,Trái Tim,Tim Tim,Yêu Yêu,Thương,Thương Thương,Thả Tim,Rung Rinh,Cupid,Bé Yêu"),
+      s: words("Sao,Sao Mai,Ngôi Sao,Tinh Tú,Siêu Sao,Sao Nhí,Khế,Sao Biển,Lấp Lánh,Đèn Ông Sao"), c: words("Áo Ấm,Chăn Bông,Kén Tằm,Siêu Nhân,Gấu Trúc,Len Ấm,Gấu Bông,Mền Bông,Áo Mưa"), t: words("Tất,Vớ,Tất Bông,Tất Len,Vớ Bông,Đi Hia,Nhón Chân,Lạch Bạch,Giày Xinh"),
+      m: words("Ninja,Hiệp Sĩ,Gấu Mèo,Thám Tử,Kính Râm,Bí Ẩn,Mặt Nạ,Cướp Biển,Hóa Trang"), l: words("Sóc Chuột,Sọc Dưa,Tia Chớp,Vệt Nắng,Ruy Băng,Cầu Trượt,Dưa Gang,Sọc,Vệt Kem"), p: words("Màu Nước,Kẹo Bông,Mộng Mơ,Sứa,Xà Cừ,Cọ Vẽ,Cẩm Tú Cầu,Họa Sĩ,Mơ Màng")
+    },
+    ears: [words("Cún,Cún Con,Tai Cụp,Cụp Cụp"), words("Vểnh,Tai Thỏ,Thỏ Con,Cáo Nhỏ,Hóng Hớt,Ăng Ten,Mèo Con"), words("Tai Rũ,Tai Dài,Trốn Tìm,Hé Mắt,Cún Xù,Mái Ngố,Lim Dim")],
+    nose: [words("Cúc Áo,Khuy Áo,Tròn Tròn"), words("Hếch,Hít Hà,Tò Mò,Hít Hít,Đánh Hơi"), words("Mắc Cỡ,Bẽn Lẽn,Thẹn Thùng,Mũi Hồng,Phấn,Tuần Lộc,Ửng Hồng")],
+    tail: [words("Dấu Hỏi,Cong Cong,Móc Câu"), words("Lò Xo,Xoăn Tít,Ốc,Ốc Sên,Mì Tôm,Nui,Quẩy,Xoắn Ốc"), words("Cục Bông,Thỏ Bông,Bông Xù,Bồ Công Anh,Bông Lau,Pom Pom,Tăm Bông,Gòn")],
+    hair: [[], words("Chỏm,Ba Vá,Trái Đào,Củ Hành,Dứa,Đầu Dừa,Vuốt Keo,Đầu Nấm,Chỏm Chỏm"), words("Cừu,Cừu Con,Xù,Xù Xù,Mông Xù,Cuộn Len,Len Rối,Mì Xào,Bồng Bềnh")],
+    voice: {
+      hau: words("Bụng Bự,Tròn Vo,Mũm Mĩm,Cơm Nắm,Cơm Cháy,Bánh Mì,Bánh Rán,Bánh Xèo,Phở,Bún,Măm Măm,No Nê,Nồi Cơm,Mập Ú,Bánh Ú,Khoai Chiên,Bim Bim,Ăn Vặt,Múp Míp"), kieu: words("Điệu Đà,Kiêu Kỳ,Chảnh Chảnh,Hột Xoàn,Kim Cương,Ngọc Trai,Pha Lê,Ruby,Coco,Lụa,Công Chúa/F,Tiểu Thư/F,Nữ Hoàng/F,Hoa Hậu/F,Quý Cô/F,Nàng Thơ/F,Bella/F,Nhung/F,Hoàng Tử/M,Thiếu Gia/M,Nam Vương/M,Quý Tử/M,Soái Ca/M"),
+      nhong: words("Mít Ướt,Nũng Nịu,Cục Cưng,Út Cưng,Mè Nheo,Bám Đuôi,Thút Thít,Thỏ Thẻ,Gối Ôm,Cưng Cưng,Kẹo Kéo,Dỗi Dỗi,Út Ít,Nhõng Nhẽo,Ôm Ôm,Chíp Chíp"), cu: words("Cụ Non,Giáo Sư,Bác Học,Trà Đá,Chè Xanh,Cụ Rùa,Thông Thái,Lão Làng,Kính Cận,Trà Sen,Đồ Cổ,Trầu Cau,Radio,Triết Gia,Bà Cụ/F,Bà Tám/F,Ông Cụ/M,Ông Bụt/M,Thầy Đồ/M")
+    }
+  };
+  const TWINS = words("Tí+Tèo,Nắng+Mưa,Trăng+Sao,Mây+Gió,Tôm+Tép,Ping+Pong,Tích+Tắc,Tinh+Tú,Lém+Lỉnh,Bập+Bênh,Lung+Linh,Líu+Lo,Tung+Tăng,Xinh+Xắn,Múp+Míp,Muối+Tiêu,Kim+Chỉ,Đường+Sữa,Bi+Bo,Ngọt+Ngào,Đậu Đỏ+Đậu Xanh,Kẹo Mút+Kẹo Dẻo,Bánh Mì+Bánh Bao,Cà Phê+Cà Pháo").map(t => t.split("+"));
 
   const clamp = (v, a = 0, b = 100) => Math.min(b, Math.max(a, v));
   const pick = (a, r) => a[Math.min(a.length - 1, Math.floor(r() * a.length))];
@@ -517,10 +548,27 @@ window.THB_ART={"pig":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAY
   const sick = p => p.health < 45;
   const room = s => capacity(s) - s.pigs.length - s.births.reduce((n, b) => n + b.kids.length, 0);
 
+  // Tên hợp với một bé, gom theo từng lý do. Mỗi lý do kèm độ ưu tiên: màu, hoa văn, tính cách dễ thấy nên được chọn nhiều hơn nét riêng.
+  function namesFor(p) {
+    const l = look(p), fit = list => (list || []).map(n => n.split("/")).filter(n => !n[1] || n[1] === p.sex).map(n => n[0]);
+    return { any: fit(NAMES), by: [[3, NAMES_BY.color[l.color]], [3, NAMES_BY.pattern[l.pattern]], [3, NAMES_BY.voice[p.voice]], ...TRAITS.map((t, i) => [+p.tag[i] ? 1 : .3, NAMES_BY[t.id][+p.tag[i]]])].map(([w, list]) => [w, fit(list)]) };
+  }
+  // Khoảng 2 trong 3 bé có tên hợp với mình. Tên chưa ai trong gia phả dùng được chọn trước, và không bao giờ trùng với bé đang ở trong trại.
+  // Chọn theo mã số của bé nên không đụng tới các lần rút ngẫu nhiên khác.
+  function nameFor(s, p) {
+    const here = new Set(s.pigs.map(q => q.name)), past = new Set(Object.values(s.tree || {}).map(q => q[0])), r = seeded(s.nextId * 7907), N = namesFor(p);
+    for (const ok of [n => !here.has(n) && !past.has(n), n => !here.has(n)]) {
+      if (p.tag[4] === "2") { const a = s.pigs[s.pigs.length - 1], t = a && a.tag[4] === "1" && String(a.parents) === String(p.parents) && TWINS.find(t => t[0] === a.name); if (t && !here.has(t[1])) return t[1]; }
+      if (p.tag[4] === "1") { const l = TWINS.filter(t => t.every(ok)); if (l.length) return pick(l, r)[0]; }
+      const any = N.any.filter(ok), by = N.by.map(([w, l]) => [w, l.filter(ok)]).filter(x => x[1].length); let v = r();
+      if (by.length && (v < .67 || !any.length)) { v = r() * by.reduce((n, x) => n + x[0], 0); return pick((by.find(x => (v -= x[0]) < 0) || by[0])[1], r); }
+      if (any.length) return pick(any, r);
+    }
+    return "Bé " + s.nextId;
+  }
   function newPig(s, genes, sex, name, age, extra) {
-    const used = new Set(s.pigs.map(p => p.name)), free = NAMES.filter(n => !used.has(n));
     const [M, D] = extra && extra.parents ? extra.parents.map(i => s.tree[i]) : [], voice = makeVoice(s.nextId, M && M[7], D && D[7]);
-    return Object.assign({ id: s.nextId++, voice, cup: 0, name: name || free[(s.nextId * 7) % Math.max(1, free.length)] || "Bé " + s.nextId, sex, genes, age, kg: 40, hunger: 70, hygiene: 75, mood: 75, health: 100, rest: 0, love: 0, gen: 1, parents: null, outfit: {}, poop: 0, dig: 0, muddy: 0, bred: 0, prime: 0, tag: "000000" }, extra);
+    return Object.assign({ id: s.nextId++, voice, cup: 0, name: name || nameFor(s, { genes, sex, voice, tag: "000000", ...extra }), sex, genes, age, kg: 40, hunger: 70, hygiene: 75, mood: 75, health: 100, rest: 0, love: 0, gen: 1, parents: null, outfit: {}, poop: 0, dig: 0, muddy: 0, bred: 0, prime: 0, tag: "000000" }, extra);
   }
   const owned = (s, id) => (isMain(id) ? s.album : s.more).includes(id);
   function discover(s, p, out) {
@@ -743,7 +791,7 @@ window.THB_ART={"pig":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAY
       case "rescue": { if (s.foods.bran + s.foods.prime > 0 || s.coins >= 15) return no("Chỉ dành khi hết cám và còn dưới 15 xu."); if (now - s.at.rescue < 60000) return no("Mỗi phút nhận được một lần."); s.at.rescue = now; s.foods.bran += 6; return yes("Hàng xóm cho 6 phần cám."); }
       case "sellCrop": { const n = Math.floor(a.n); if (!okStr(a.crop) || !Object.hasOwn(CROPS, a.crop) || !eats(a.crop) || !(n > 0) || s.foods[a.crop] < n) return no("Trong kho không đủ."); const c = n * FOODS[a.crop].sell; s.foods[a.crop] -= n; s.coins += c; return yes(`Bán được ${c} xu.`, { coins: c }); }
       case "buyPig": { const m = MARKET[a.item]; if (!m || m.level > level(s)) return no("Chưa mở bé này."); if (room(s) < 1) return no("Nhà heo hết chỗ."); if (!pay(m.price)) return no(lack(m.price));
-        const lv = level(s), hid = rng(), other = m.pat ? "n" : lv >= 6 && hid < .1 ? "s" : lv >= 3 && hid < .24 ? "h" : "n"; const q = newPig(s, { c: [...m.color], p: [m.pat || "n", "hsp".includes(m.pat || "-") ? m.pat : other] }, rng() < .5 ? "F" : "M", null, 0); q.tag = makeTag(rng); s.pigs.push(q); remember(s, q); s.stats.bought++; discover(s, q, ev); return yes(`${q.name} về trại rồi!`, { pig: q.id }); }
+        const lv = level(s), hid = rng(), other = m.pat ? "n" : lv >= 6 && hid < .1 ? "s" : lv >= 3 && hid < .24 ? "h" : "n"; const q = newPig(s, { c: [...m.color], p: [m.pat || "n", "hsp".includes(m.pat || "-") ? m.pat : other] }, rng() < .5 ? "F" : "M", null, 0, { tag: makeTag(rng) }); s.pigs.push(q); remember(s, q); s.stats.bought++; discover(s, q, ev); return yes(`${q.name} về trại rồi!`, { pig: q.id }); }
       case "sell": { if (!p) return no("Không thấy bé nào."); if (stage(p) < 2) return no("Bé còn nhỏ, chờ lớn đã."); if (expecting(s, p)) return no("Bé đang mang bầu."); if (s.pigs.length <= 2) return no("Giữ lại ít nhất hai bé nhé."); const c = price(p); s.coins += c; s.pigs = s.pigs.filter(q => q !== p); did("sold", 8); return yes(`${p.name} có nhà mới, nhận ${c} xu.${stow(p)}`, { coins: c }); }
       case "breed": { const q = s.pigs.find(x => x.id === a.with), bad = breedBlock(s, p, q, now); if (bad) return no(bad); if (a.dust && s.dust < 1) return no("Hết bụi sao rồi."); const mom = p.sex === "F" ? p : q, dad = mom === p ? q : p; pay(RULES.breedCost); if (a.dust) s.dust--;
         const kids = litter(mom, dad, a.dust, room(s), rng, festive(s, now)), ms = birthTime(mom, dad);
@@ -876,7 +924,7 @@ window.THB_ART={"pig":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAY
     const st = old.stats || {}; for (const [a, b] of [["feed", "feed"], ["bath", "wash"], ["massage", "brush"], ["heal", "heal"], ["born", "born"], ["sold", "sold"], ["bought", "bought"], ["dressed", "dress"], ["upgraded", "shelter"]]) s.stats[b] = Math.floor(num(st[a], 0));
     s.xp = Math.floor(num(old.xp, 0)); s.stats.looks = s.album.length; return s;
   }
-  const api = { RULES, ALLELES, COLORS, PATTERNS, COLOR, PATTERN, FOODS, PRIME, CROPS, AUTO, ROBOT, MAKER, HERD, MARKET, GEAR, DECOR, PEOPLE, HEARTS, QUESTS, DAILY, STREAK, fresh, advance, act, load, pack, packNow, untouched, unpack, level, levelInfo, gearCount, gearOn, gearFree, capacity, room, stage, look, lookId, lookName, lookValue, saleValue, rarity, colorOf, patternOf, odds, breedBlock, price, weigh, contestScore, partyCost, eats, robotOn, littersLeft, reds, gloom, makerLevel, makerPrice, orderPigs, orderPay, suits, birthOdds, birthTime, spell, glad, expecting, friend, charm, sick, dayKey, pair, isMain, owned, TRAITS, TOP, BASE, traitsOf, validTag, festive, VOICE, makeVoice, wish, wished, kin, needs, thoughts };
+  const api = { NAMES, NAMES_BY, TWINS, namesFor, RULES, ALLELES, COLORS, PATTERNS, COLOR, PATTERN, FOODS, PRIME, CROPS, AUTO, ROBOT, MAKER, HERD, MARKET, GEAR, DECOR, PEOPLE, HEARTS, QUESTS, DAILY, STREAK, fresh, advance, act, load, pack, packNow, untouched, unpack, level, levelInfo, gearCount, gearOn, gearFree, capacity, room, stage, look, lookId, lookName, lookValue, saleValue, rarity, colorOf, patternOf, odds, breedBlock, price, weigh, contestScore, partyCost, eats, robotOn, littersLeft, reds, gloom, makerLevel, makerPrice, orderPigs, orderPay, suits, birthOdds, birthTime, spell, glad, expecting, friend, charm, sick, dayKey, pair, isMain, owned, TRAITS, TOP, BASE, traitsOf, validTag, festive, VOICE, makeVoice, wish, wished, kin, needs, thoughts };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Farm = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
 </script>
